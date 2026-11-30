@@ -16,7 +16,8 @@ outputs/figures/
 │   ├── p1_elevation_grade_profile.png    # Longitudinal elevation and vertical % grade profiles
 │   ├── p1_savgol_vs_raw_differences.png  # Savitzky-Golay filtering performance & jerk diagnostics
 │   └── p1_spatial_feature_mart.png       # Integrated 4-panel spatial dimension mart dashboard
-├── phase2/                               # (Upcoming) Telemetry, missingness & weather heatmaps
+├── phase2/                               # Telemetry, missingness & weather heatmaps
+│   └── p2_ritis_speed_heatmap.png        # Space-time 5-minute probe speed per corridor-direction (pending RITIS export)
 ├── phase3/                               # (Upcoming) Fundamental diagrams & space-time (x-t) shockwaves
 ├── phase4/                               # (Upcoming) Econometric tournament forest plots & SDID event studies
 └── phase5/                               # (Upcoming) CTM simulation space-time trajectories & delay curves
