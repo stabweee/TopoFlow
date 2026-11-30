@@ -62,7 +62,7 @@ Executive log of all structural, engineering, and statistical decisions across t
 
 | Lifecycle Phase | Focus Area | Status | Key Artifacts | Documentation Coverage |
 | :--- | :--- | :---: | :--- | :--- |
-| **Phase 0** | Scaffolding, Governance & Config | **Complete** | `AGENTS.md`, `configs/corridors.yaml` | [`decisions.md`](file:///c:/Users/hsu_s/Projects/Personal/TopoFlow/docs/decisions.md) |
+| **Phase 0** | Scaffolding, Governance & Config | **Complete** | `CLAUDE.md`, `configs/corridors.yaml` | [`decisions.md`](file:///c:/Users/hsu_s/Projects/Personal/TopoFlow/docs/decisions.md) |
 | **Phase 1** | Geospatial, Curvature & Elevation | **Complete** | `data/processed/spatial_feature_mart.parquet`, `outputs/figures/phase1/*` | [`visualizations.md`](file:///c:/Users/hsu_s/Projects/Personal/TopoFlow/docs/visualizations.md), [`metrics.md`](file:///c:/Users/hsu_s/Projects/Personal/TopoFlow/docs/metrics.md), [`methods.md`](file:///c:/Users/hsu_s/Projects/Personal/TopoFlow/docs/methods.md) |
 | **Phase 2** | Telemetry, Imputation & Weather | *Upcoming* | Sensor Influx, Open-Meteo HRRR, Unified Panel | Stubs in [`metrics.md`](file:///c:/Users/hsu_s/Projects/Personal/TopoFlow/docs/metrics.md) & [`decisions.md`](file:///c:/Users/hsu_s/Projects/Personal/TopoFlow/docs/decisions.md) |
 | **Phase 3** | Traffic Physics & Shockwaves | *Upcoming* | Triangular Fundamental Diagram, $(x, t)$ Contours | Stubs in [`methods.md`](file:///c:/Users/hsu_s/Projects/Personal/TopoFlow/docs/methods.md) |

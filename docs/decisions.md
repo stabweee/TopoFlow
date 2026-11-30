@@ -89,6 +89,15 @@ To balance engineering velocity with scientific rigor, every architectural decis
 * **Decision**: **Linear Spatio-Temporal Interpolation with Explicit `imputation_flag` Boolean Column**.
 * **Rationale**: Preserves econometric auditability. Prevents unobserved detector outages from corrupting fixed-effect regressions by allowing researchers to filter `WHERE imputation_flag = FALSE` in robustness checks.
 
+### Choice 2.2a: Authentic Telemetry Source & TMC-to-Station Mapping
+* **Decision Tier**: **Tier 2 (Two-Way Door - Modular Default)**
+* **Decision**: **RITIS / NPMRDS probe-speed exports (5- or 1-minute), mapped geometrically from TMC segments onto the 100 m stations** (`src/topoflow/ingestion/ritis.py`, CLI `scripts/ingest_authentic_telemetry.py`).
+* **Rationale**: The open ArcGIS layers we checked (DC "Speed Detector", MDOT SHA CHART TSS) don't provide historical 5-minute speeds for the corridors: the DC layer only lists detector locations (all speeds 0), and the MDOT endpoint no longer exists. RITIS exports cover all three corridors with a multi-week history.
+* **Mapping**: TMC endpoints are snapped (EPSG:26918, ≤150 m) to the nearest station on the same route. A TMC covers the stations in `[start_chainage, end_chainage)` on the carriageway whose chainage increases from start to end, so the direction of travel comes from the geometry, not from labels. TMCs that run past a corridor edge must point the same way as the station heading. The station → TMC map is persisted to `data/interim/telemetry/ritis_tmc_station_map.parquet`.
+* **Caveat**: Every station within one TMC carries that TMC's segment speed, so the effective spatial resolution is the TMC length (often 0.5–2 km), not 100 m.
+* **Provenance**: Probe data does not measure volume or occupancy, so both stay null. `free_flow_speed_mph` is RITIS `reference_speed`, and `confidence_score` is `cvalue / 100`. INRIX historical-fill rows (`confidence_score == 10`) are dropped by default. Exports coarser than 5 minutes are refused. Naive timestamps are localized from `America/New_York`. In the DST fall-back hour, the export's file order decides daylight vs standard time; readings whose side can't be determined are dropped, not guessed.
+* **Averaging caveat**: 1-minute exports are averaged arithmetically into 5-minute epochs (`speed_aggregation = arithmetic_unweighted`), giving a time-weighted mean of segment speeds. A harmonic mean (equivalent to mean travel time) would be lower during breakdown. Downstream breakdown thresholds should note which one they use.
+
 ### Choice 2.3: Meteorological Data Source & Rain Shock Feature
 * **Decision Tier**: **Tier 2 (Two-Way Door - Modular Default)**
 * **Decision**: **Open-Meteo Historical API (NOAA HRRR 3km Mesoscale Model)**.
