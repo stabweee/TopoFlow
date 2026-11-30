@@ -101,3 +101,9 @@ Moved verbatim from `AGENT_STATE.md` §2 (2026-11-30). Read on demand only; appe
   - **Verification & Review**:
     - All 195 repository tests passing 100% green.
     - Code Reviewer subagent review completed and approved with 100% sign-off.
+* [x] **Agent tooling: Sonnet subagents + Stop quality gate (2026-11-30)** — local only (`.claude/` is in `.git/info/exclude`).
+  - `.claude/agents/test-writer.md` (Sonnet, maxTurns 40): Write/Edit restricted to `tests/`; Bash restricted to `uv run pytest` / `uv run ruff check|format tests…`; ≤10-line pass/fail summary.
+  - `.claude/agents/code-reviewer.md` (Sonnet, maxTurns 25): read-only; Bash restricted to `git diff|status|log|show` and `uv run ruff check` (no `--fix`/`--output`); CRITICAL/WARNING/NIT findings with file:line fixes.
+  - `.claude/hooks/agent_guard.py`: per-agent `PreToolUse` guard (resolved-path check under `tests/`, shell-metacharacter and file-writing-flag rejection, command allowlists).
+  - `.claude/hooks/quality_gate.py` + `.claude/settings.json` `Stop` hook: runs ruff check → ruff format --check → pytest -q only when `.py`/`.toml` changed since last green (fingerprint in `.claude/.gate_last_green`); silent on pass, last 40 lines + exit 2 on fail; honors `stop_hook_active`.
+  - `CLAUDE.md` workflow steps 3/4/6 and a Delegation rule updated to route to these agents.
